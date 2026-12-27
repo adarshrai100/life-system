@@ -15,6 +15,8 @@ import type { Quest } from '../features/quests/types/quest'
 import type { QuestOccurrence } from '../features/quests/types/quest-occurrence'
 import type { ActivityRecord } from '../features/dashboard/types/activity'
 import type { PlayerProfile } from '../types/player'
+import type { GoalMeasurement } from '../types/goal'
+import type { QuestGoalLink } from '../types/quest-goal-link'
 
 interface PlayerProfileRecord extends PlayerProfile {
   id: string
@@ -38,6 +40,7 @@ class LifeSystemDatabase extends Dexie {
   attributeProgress!: EntityTable<AttributeProgress, 'attributeId'>
 
   goals!: EntityTable<Goal, 'id'>
+  goalMeasurements!: EntityTable<GoalMeasurement, 'id'>
   goalProgress!: EntityTable<GoalProgressEntry, 'id'>
 
   skillDefinitions!: EntityTable<SkillDefinition, 'id'>
@@ -45,6 +48,7 @@ class LifeSystemDatabase extends Dexie {
 
   questDefinitions!: EntityTable<Quest, 'id'>
   questOccurrences!: EntityTable<QuestOccurrence, 'id'>
+  questGoalLinks!: EntityTable<QuestGoalLink, 'id'>
 
   daySessions!: EntityTable<DaySession, 'id'>
   dailyReviews!: EntityTable<DailyReview, 'id'>
@@ -73,7 +77,7 @@ class LifeSystemDatabase extends Dexie {
       attributeProgress: 'attributeId',
 
       goals: 'id, domainId, subdomainId, parentGoalId, status, progressMode',
-
+      goalMeasurements: 'id, goalId, measurementType, updateMethod',
       goalProgress: 'id, goalId, measurementId, source, createdAt',
 
       skillDefinitions: 'id, domainId, subdomainId, isBaseline',
@@ -81,11 +85,12 @@ class LifeSystemDatabase extends Dexie {
 
       questDefinitions: 'id, domainId, type, status',
       questOccurrences: 'id, questId, daySessionId, status',
+      questGoalLinks: 'id, questId, goalId, measurementId, isActive',
 
       daySessions: 'id, status, localDate, startedAt',
       dailyReviews: 'id, daySessionId, reviewedAt',
 
-      xpTransactions: 'id, type, sourceId, relatedTransactionId, createdAt',
+      xpTransactions: 'id, type, sourceId, &questOccurrenceId, relatedTransactionId, createdAt',
 
       milestones: 'id, domainId, goalId, parentMilestoneId, status',
 

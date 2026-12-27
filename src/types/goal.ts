@@ -27,16 +27,6 @@ export type GoalUpdateMethod =
   | 'quest-linked'
   | 'hybrid'
 
-export interface GoalMeasurement {
-  id: string
-  name: string
-  measurementType: GoalMeasurementType
-  currentValue: number
-  targetValue: number
-  unit: string
-  updateMethod: GoalUpdateMethod
-}
-
 export interface Goal {
   id: string
   title: string
@@ -49,10 +39,25 @@ export interface Goal {
   status: GoalStatus
   progressMode: GoalProgressMode
 
-  measurements: GoalMeasurement[]
-
   startDate?: string
   targetDate?: string
+
+  createdAt: string
+  updatedAt: string
+}
+
+export interface GoalMeasurement {
+  id: string
+  goalId: string
+
+  name: string
+  measurementType: GoalMeasurementType
+
+  currentValue: number
+  targetValue: number
+  unit: string
+
+  updateMethod: GoalUpdateMethod
 
   createdAt: string
   updatedAt: string

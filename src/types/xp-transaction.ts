@@ -26,5 +26,7 @@ export interface XpTransaction {
   description: string
   reason?: string
 
+  questOccurrenceId?: string
+
   createdAt: string
 }
