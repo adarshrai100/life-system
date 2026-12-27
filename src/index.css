@@ -1,111 +1,88 @@
+@import "tailwindcss";
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  /* Typography */
+  font-family: Inter, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Core palette */
+  --ls-background: #080e1b;
+  --ls-surface: #101b2c;
+  --ls-panel: #16263a;
+
+  /* Accent colours */
+  --ls-primary: #329bff;
+  --ls-secondary: #62d5ff;
+
+  /* Text */
+  --ls-text: #eaf2ff;
+  --ls-muted: #91a9c4;
+
+  /* Status */
+  --ls-success: #39c98a;
+  --ls-warning: #f5b94c;
+  --ls-danger: #f06d78;
+
+  /* Domain accents */
+  --domain-fitness: #f59e0b;
+  --domain-health: #39c98a;
+  --domain-learning: #329bff;
+  --domain-career: #62d5ff;
+  --domain-creativity: #a78bfa;
+  --domain-finance: #10b981;
+  --domain-social: #ec4899;
+  --domain-discipline: #f5b94c;
+  --domain-personal: #94a3b8;
+
+  /* Layout */
+  --ls-radius-sm: 8px;
+  --ls-radius-md: 12px;
+  --ls-radius-lg: 18px;
+  --ls-space-unit: 4px;
+
+  color: var(--ls-text);
+  background: var(--ls-background);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+@theme inline {
+  --color-background: var(--ls-background);
+  --color-surface: var(--ls-surface);
+  --color-panel: var(--ls-panel);
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  --color-primary: var(--ls-primary);
+  --color-secondary: var(--ls-secondary);
+
+  --color-text: var(--ls-text);
+  --color-muted: var(--ls-muted);
+
+  --color-success: var(--ls-success);
+  --color-warning: var(--ls-warning);
+  --color-danger: var(--ls-danger);
+
+  --color-domain-fitness: var(--domain-fitness);
+  --color-domain-health: var(--domain-health);
+  --color-domain-learning: var(--domain-learning);
+  --color-domain-career: var(--domain-career);
+  --color-domain-creativity: var(--domain-creativity);
+  --color-domain-finance: var(--domain-finance);
+  --color-domain-social: var(--domain-social);
+  --color-domain-discipline: var(--domain-discipline);
+  --color-domain-personal: var(--domain-personal);
+
+  --radius-sm: var(--ls-radius-sm);
+  --radius-md: var(--ls-radius-md);
+  --radius-lg: var(--ls-radius-lg);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  min-width: 320px;
+  min-height: 100vh;
 }
