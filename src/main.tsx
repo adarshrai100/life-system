@@ -5,12 +5,21 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { initializeDatabase } from './database/initialize'
+import { validateDatabase } from './database/validate'
 
 const root = createRoot(document.getElementById('root')!)
 
 async function startApp() {
   try {
     await initializeDatabase()
+
+    const validation = await validateDatabase()
+
+    if (!validation.isValid) {
+    throw new Error(
+      `Database validation failed: ${validation.errors.join(' ')}`
+    )
+}
 
     root.render(
       <StrictMode>
